@@ -1,0 +1,41 @@
+PCOS PHENOTYPE CLASSIFICATION REPORT
+=============================================
+
+Best model: Random Forest
+
+
+Logistic Regression
+accuracy: 0.8763
+balanced_accuracy: 0.8945
+macro_f1: 0.8937
+
+Random Forest
+accuracy: 0.9588
+balanced_accuracy: 0.9679
+macro_f1: 0.9626
+
+SVM
+accuracy: 0.7835
+balanced_accuracy: 0.7819
+macro_f1: 0.8040
+
+Best model classification report:
+              precision    recall  f1-score   support
+
+           1       0.97      0.91      0.94        34
+           2       0.92      0.96      0.94        25
+           3       1.00      1.00      1.00        22
+           4       0.94      1.00      0.97        16
+
+    accuracy                           0.96        97
+   macro avg       0.96      0.97      0.96        97
+weighted avg       0.96      0.96      0.96        97
+
+
+Limitations:
+- Phenotype label mapping is unverified.
+- Clinical validation of labels is not established.
+- O_flag, H_flag, P_flag and PCOS_YN were excluded.
+- Other predictors may still be related to label derivation.
+- Dataset is small and imbalanced.
+- Results are experimental, not clinically validated.

@@ -1,0 +1,16 @@
+PCOS MULTIMODAL DECISION-SUPPORT DEMONSTRATION
+================================================
+
+Clinical probability: 0.1475
+Hormonal probability: 0.1570
+Clinical-hormonal prototype score: 0.1523
+Tabular model output: PCOS-negative model prediction
+
+Ultrasound finding: PCO Not-visible
+PCO visibility probability: 0.1989
+
+EXPLANATION:
+The tabular prototype score is the equal-weight average of clinical and hormonal PCOS probabilities.
+The ultrasound CNN independently estimates whether PCO is visible in the supplied image.
+
+IMPORTANT: The ultrasound image is not verified to belong to the tabular demonstration patient. These outputs must not be interpreted as a clinically validated multimodal PCOS diagnosis.

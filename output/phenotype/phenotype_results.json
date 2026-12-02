@@ -1,0 +1,52 @@
+{
+    "project": "AI-Based PCOS Prediction and Phenotype Classification System",
+    "mode": "Provisional phenotype classification experiment",
+    "records": 97,
+    "class_distribution": {
+        "1": 34,
+        "2": 25,
+        "3": 22,
+        "4": 16
+    },
+    "excluded_columns": [
+        "Phenotype",
+        "PCOS_YN",
+        "O_flag",
+        "H_flag",
+        "P_flag"
+    ],
+    "feature_count": 41,
+    "validation": "Stratified 5-fold cross-validation",
+    "model_comparison": {
+        "Logistic Regression": {
+            "accuracy": 0.8762886597938144,
+            "balanced_accuracy": 0.8945187165775401,
+            "macro_f1": 0.8936700188895097
+        },
+        "Random Forest": {
+            "accuracy": 0.9587628865979382,
+            "balanced_accuracy": 0.9679411764705882,
+            "macro_f1": 0.9625668449197862
+        },
+        "SVM": {
+            "accuracy": 0.7835051546391752,
+            "balanced_accuracy": 0.7819385026737968,
+            "macro_f1": 0.8040014612851232
+        }
+    },
+    "best_model": "Random Forest",
+    "best_model_metrics": {
+        "accuracy": 0.9587628865979382,
+        "balanced_accuracy": 0.9679411764705882,
+        "macro_f1": 0.9625668449197862
+    },
+    "phenotype_mapping": "Labels 1-4 have not been independently verified as Rotterdam A-D",
+    "limitations": [
+        "Phenotype label mapping is unverified.",
+        "Clinical validation of labels is not established.",
+        "O_flag, H_flag, P_flag and PCOS_YN were excluded.",
+        "Other predictors may still be related to label derivation.",
+        "Dataset is small and imbalanced.",
+        "Results are experimental, not clinically validated."
+    ]
+}

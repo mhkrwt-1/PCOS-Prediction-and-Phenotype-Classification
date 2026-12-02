@@ -1,0 +1,29 @@
+{
+    "task": "Ultrasound PCO visibility classification",
+    "architecture": "Custom CNN",
+    "image_size": 128,
+    "epochs": 8,
+    "training_images": 2492,
+    "testing_images": 624,
+    "conflicting_duplicate_groups_excluded": 4,
+    "accuracy": 0.9102564102564102,
+    "precision_visible": 0.6538461538461539,
+    "recall_visible": 0.4722222222222222,
+    "f1_visible": 0.5483870967741935,
+    "roc_auc": 0.9411231884057971,
+    "confusion_matrix": [
+        [
+            534,
+            18
+        ],
+        [
+            38,
+            34
+        ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n Not-visible       0.93      0.97      0.95       552\n     Visible       0.65      0.47      0.55        72\n\n    accuracy                           0.91       624\n   macro avg       0.79      0.72      0.75       624\nweighted avg       0.90      0.91      0.90       624\n",
+    "class_mapping": {
+        "0": "Not-visible",
+        "1": "Visible"
+    }
+}

@@ -1,0 +1,233 @@
+
+=================================================================
+ULTRASOUND CNN RESULTS
+=================================================================
+
+{
+  "task": "Ultrasound PCO visibility classification",
+  "architecture": "Custom CNN",
+  "image_size": 128,
+  "epochs": 8,
+  "training_images": 2492,
+  "testing_images": 624,
+  "conflicting_duplicate_groups_excluded": 4,
+  "accuracy": 0.9102564102564102,
+  "precision_visible": 0.6538461538461539,
+  "recall_visible": 0.4722222222222222,
+  "f1_visible": 0.5483870967741935,
+  "roc_auc": 0.9411231884057971,
+  "confusion_matrix": [
+    [
+      534,
+      18
+    ],
+    [
+      38,
+      34
+    ]
+  ],
+  "classification_report": "              precision    recall  f1-score   support\n\n Not-visible       0.93      0.97      0.95       552\n     Visible       0.65      0.47      0.55        72\n\n    accuracy                           0.91       624\n   macro avg       0.79      0.72      0.75       624\nweighted avg       0.90      0.91      0.90       624\n",
+  "class_mapping": {
+    "0": "Not-visible",
+    "1": "Visible"
+  }
+}
+
+=================================================================
+CLINICAL-HORMONAL FUSION DEMONSTRATION
+=================================================================
+
+{
+  "project": "AI-Based PCOS Prediction and Phenotype Classification System",
+  "mode": "Illustrative demonstration only",
+  "clinical_model": {
+    "feature_group": "Clinical",
+    "model": "RandomForest",
+    "n_features": 24,
+    "n_train": 432,
+    "n_test": 109,
+    "accuracy": 0.8532110091743119,
+    "precision": 0.7777777777777778,
+    "recall": 0.7777777777777778,
+    "f1": 0.7777777777777778,
+    "roc_auc": 0.8789954337899543
+  },
+  "hormonal_model": {
+    "feature_group": "Hormonal",
+    "model": "RandomForest",
+    "n_features": 10,
+    "n_train": 432,
+    "n_test": 109,
+    "accuracy": 0.6605504587155964,
+    "precision": 0.4827586206896552,
+    "recall": 0.3888888888888889,
+    "f1": 0.4307692307692308,
+    "roc_auc": 0.6613394216133942
+  },
+  "clinical_pcos_probability": 0.14749999999999996,
+  "hormonal_pcos_probability": 0.15703174603174602,
+  "clinical_hormonal_prototype_score": 0.152265873015873,
+  "clinical_hormonal_model_output": "PCOS-negative model prediction",
+  "stronger_tabular_probability": "Hormonal",
+  "ultrasound_image": "100image13.jpg",
+  "ultrasound_pco_visibility_probability": 0.1989489197731018,
+  "ultrasound_finding": "Not-visible",
+  "limitations": [
+    "Clinical and hormonal branches use the same source dataset and split settings.",
+    "The ultrasound dataset has no verified patient-level linkage to the tabular dataset.",
+    "The ultrasound finding is not itself a PCOS diagnosis.",
+    "The equal-weight clinical-hormonal score is an illustrative prototype, not a calibrated or independently validated fusion model.",
+    "The demonstration uses a source-dataset row and an independently selected ultrasound image."
+  ]
+}
+
+=================================================================
+FUSION EXPLANATION
+=================================================================
+
+PCOS MULTIMODAL DECISION-SUPPORT DEMONSTRATION
+================================================
+
+Clinical probability: 0.1475
+Hormonal probability: 0.1570
+Clinical-hormonal prototype score: 0.1523
+Tabular model output: PCOS-negative model prediction
+
+Ultrasound finding: PCO Not-visible
+PCO visibility probability: 0.1989
+
+EXPLANATION:
+The tabular prototype score is the equal-weight average of clinical and hormonal PCOS probabilities.
+The ultrasound CNN independently estimates whether PCO is visible in the supplied image.
+
+IMPORTANT: The ultrasound image is not verified to belong to the tabular demonstration patient. These outputs must not be interpreted as a clinically validated multimodal PCOS diagnosis.
+
+
+=================================================================
+PHENOTYPE CLASSIFICATION RESULTS
+=================================================================
+
+{
+  "project": "AI-Based PCOS Prediction and Phenotype Classification System",
+  "mode": "Provisional phenotype classification experiment",
+  "records": 97,
+  "class_distribution": {
+    "1": 34,
+    "2": 25,
+    "3": 22,
+    "4": 16
+  },
+  "excluded_columns": [
+    "Phenotype",
+    "PCOS_YN",
+    "O_flag",
+    "H_flag",
+    "P_flag"
+  ],
+  "feature_count": 41,
+  "validation": "Stratified 5-fold cross-validation",
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.8762886597938144,
+      "balanced_accuracy": 0.8945187165775401,
+      "macro_f1": 0.8936700188895097
+    },
+    "Random Forest": {
+      "accuracy": 0.9587628865979382,
+      "balanced_accuracy": 0.9679411764705882,
+      "macro_f1": 0.9625668449197862
+    },
+    "SVM": {
+      "accuracy": 0.7835051546391752,
+      "balanced_accuracy": 0.7819385026737968,
+      "macro_f1": 0.8040014612851232
+    }
+  },
+  "best_model": "Random Forest",
+  "best_model_metrics": {
+    "accuracy": 0.9587628865979382,
+    "balanced_accuracy": 0.9679411764705882,
+    "macro_f1": 0.9625668449197862
+  },
+  "phenotype_mapping": "Labels 1-4 have not been independently verified as Rotterdam A-D",
+  "limitations": [
+    "Phenotype label mapping is unverified.",
+    "Clinical validation of labels is not established.",
+    "O_flag, H_flag, P_flag and PCOS_YN were excluded.",
+    "Other predictors may still be related to label derivation.",
+    "Dataset is small and imbalanced.",
+    "Results are experimental, not clinically validated."
+  ]
+}
+
+=================================================================
+PHENOTYPE CLASSIFICATION REPORT
+=================================================================
+
+PCOS PHENOTYPE CLASSIFICATION REPORT
+=============================================
+
+Best model: Random Forest
+
+
+Logistic Regression
+accuracy: 0.8763
+balanced_accuracy: 0.8945
+macro_f1: 0.8937
+
+Random Forest
+accuracy: 0.9588
+balanced_accuracy: 0.9679
+macro_f1: 0.9626
+
+SVM
+accuracy: 0.7835
+balanced_accuracy: 0.7819
+macro_f1: 0.8040
+
+Best model classification report:
+              precision    recall  f1-score   support
+
+           1       0.97      0.91      0.94        34
+           2       0.92      0.96      0.94        25
+           3       1.00      1.00      1.00        22
+           4       0.94      1.00      0.97        16
+
+    accuracy                           0.96        97
+   macro avg       0.96      0.97      0.96        97
+weighted avg       0.96      0.96      0.96        97
+
+
+Limitations:
+- Phenotype label mapping is unverified.
+- Clinical validation of labels is not established.
+- O_flag, H_flag, P_flag and PCOS_YN were excluded.
+- Other predictors may still be related to label derivation.
+- Dataset is small and imbalanced.
+- Results are experimental, not clinically validated.
+
+
+=================================================================
+PROJECT ARCHITECTURE AND IMPORTANT LIMITATIONS
+=================================================================
+
+Project: AI-Based PCOS Prediction and Phenotype Classification System
+
+Implemented modules:
+1. Clinical PCOS prediction using tabular machine learning.
+2. Hormonal PCOS prediction using tabular machine learning.
+3. Ultrasound PCO-visibility classification using a CNN.
+4. Clinical-hormonal late-fusion demonstration.
+5. Separate phenotype classification experiment.
+
+Interpretation and limitations:
+- The clinical and hormonal branches use the same source dataset and split configuration.
+- The current fusion demonstration is an illustrative prototype, not a calibrated clinical risk score.
+- The ultrasound dataset has no verified patient-level linkage to the tabular dataset.
+- Ultrasound PCO visibility alone does not establish a PCOS diagnosis.
+- Phenotype labels have not been independently verified against documented Rotterdam criteria.
+- Phenotype classification results are preliminary and may be affected by proxy or feature leakage.
+- The phenotype model is a separate experiment; it has not been validated as a same-patient downstream stage of the fusion model.
+- This system is an academic research prototype, not a medical diagnostic tool.
+
+All module results should be interpreted with these limitations.

@@ -1,0 +1,27 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+.venv-linux/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.zip
+
+# Trained model files - review before sharing
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pth
+*.pt
+# Research datasets - temporarily excluded
+data/

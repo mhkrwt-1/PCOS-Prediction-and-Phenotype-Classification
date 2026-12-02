@@ -1,0 +1,11 @@
+{
+  "dataset": "PCOS_data_without_infertility.xlsx",
+  "sheet": "Full_new",
+  "rows": 541,
+  "target_counts": {
+    "0": 364,
+    "1": 177
+  },
+  "split": "single stratified 80:20 holdout; random_state=42",
+  "warning": "Exploratory research results; not clinical validation or a diagnostic tool."
+}
